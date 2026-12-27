@@ -1,0 +1,15 @@
+{% extends "blogs/base.html" %}
+{% block title %}{% if post %}编辑文章{% else %}写文章{% endif %} · 浮光手记{% endblock %}
+{% block content %}
+<section class="page panel">
+  <span class="eyebrow"><svg class="icon"><use href="#star"/></svg>{{ user.username }}</span>
+  <h1>{% if post %}编辑文章{% else %}写文章{% endif %}</h1>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <div class="form-actions">
+      <button class="primary">{% if post %}保存修改{% else %}发布文章{% endif %}</button>
+      {% if post %}<a href="{% url 'detail' post.pk %}">取消</a>{% else %}<a href="{% url 'home' %}">取消</a>{% endif %}
+    </div>
+  </form>
+</section>
+{% endblock %}

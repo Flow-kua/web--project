@@ -1,0 +1,20 @@
+{% extends "blogs/base.html" %}
+{% block title %}{{ post.title }} · 浮光手记{% endblock %}
+{% block content %}
+<article class="page reading" id="read-{{ post.pk }}">
+  <a class="back" href="{% url 'home' %}#archive"><svg class="icon left"><use href="#arrow"/></svg>文章归档</a>
+  <h1>{{ post.title }}</h1>
+  <div class="meta">
+    <span>{{ post.owner.first_name|default:post.owner.username }}</span>
+    <span class="reading-category">{{ post.get_category_display }}</span>
+    <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y.m.d" }}</time>
+    {% if user == post.owner %}<a href="{% url 'edit_post' post.pk %}">编辑文章</a>{% endif %}
+  </div>
+  <div class="prose">{{ post.text|linebreaks }}</div>
+  <div class="endmark"><svg class="icon"><use href="#star"/></svg></div>
+  <div class="adjacent">
+    {% if newer %}<a href="{% url 'detail' newer.pk %}"><small>上一篇</small>{{ newer.title }}</a>{% endif %}
+    {% if older %}<a class="older" href="{% url 'detail' older.pk %}"><small>下一篇</small>{{ older.title }}</a>{% endif %}
+  </div>
+</article>
+{% endblock %}

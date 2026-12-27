@@ -1,0 +1,19 @@
+{% extends "blogs/base.html" %}
+{% block title %}登录 · 浮光手记{% endblock %}
+{% block content %}
+<section class="page panel auth">
+  <div class="eyebrow"><svg class="icon"><use href="#star"/></svg> FLOW’S JOURNAL</div>
+  <h1>登录</h1>
+  {% for message in messages %}
+    <div class="auth-message" role="status">{{ message }}</div>
+  {% endfor %}
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <div class="form-actions">
+      <button class="primary">登录<svg class="icon"><use href="#arrow"/></svg></button>
+      {% if registration_open %}<a href="{% url 'register' %}">创建账号</a>{% else %}<a href="{% url 'home' %}">返回首页</a>{% endif %}
+    </div>
+  </form>
+</section>
+{% endblock %}

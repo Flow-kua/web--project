@@ -1,0 +1,67 @@
+{% extends "blogs/base.html" %}
+{% block content %}
+<div id="home">
+  <section class="hero" aria-labelledby="journal">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="sparkles" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <div class="eyebrow"><svg class="icon"><use href="#star"/></svg> FLOW’S JOURNAL</div>
+        <h1 id="journal">浮光手记</h1>
+        <p>我是 Flow，记录学习中的思考，也记录旅途中的所见所闻。</p>
+        <a class="primary" href="#archive">浏览文章<svg class="icon down"><use href="#arrow"/></svg></a>
+      </div>
+      <section class="recent" aria-label="近期文章" tabindex="0">
+        {% if featured %}
+          <div class="recent-text" aria-live="polite" aria-atomic="true">
+            {% for item in featured %}
+              <a class="slide" href="{% url 'detail' item.pk %}" {% if not forloop.first %}hidden{% endif %}>
+                <span class="meta"><span>近期文章</span><time datetime="{{ item.date_added|date:'c' }}">{{ item.date_added|date:"Y.m.d" }}</time></span>
+                <span class="recent-title"><span>{{ item.title }}</span><svg class="icon diagonal"><use href="#arrow"/></svg></span>
+              </a>
+            {% endfor %}
+          </div>
+          {% if featured|length > 1 %}
+          <div class="switcher">
+            <span class="count"><span id="index">01</span><span class="track"><i></i></span><span>0{{ featured|length }}</span></span>
+            <button class="circle" data-step="-1" aria-label="上一篇"><svg class="icon left"><use href="#arrow"/></svg></button>
+            <button class="circle" data-step="1" aria-label="下一篇"><svg class="icon"><use href="#arrow"/></svg></button>
+          </div>
+          {% endif %}
+        {% else %}
+          <a href="{% url 'new_post' %}" class="recent-title">写下第一篇手记 <svg class="icon diagonal"><use href="#arrow"/></svg></a>
+        {% endif %}
+      </section>
+    </div>
+  </section>
+  <section id="archive" class="wrap archive" aria-label="文章归档">
+    <div class="archive-head">
+      <h2>文章归档<sup id="archive-count">{{ posts|length }}</sup></h2>
+      <label class="search"><svg class="icon"><use href="#loupe"/></svg>
+        <input type="search" id="search" aria-label="搜索标题或作者" placeholder="搜索标题或作者" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+    </div>
+    <div class="filters" role="group" aria-label="文章分类">
+      <button type="button" data-filter="all" aria-pressed="true">全部</button>
+      {% for value, label in categories %}
+        <button type="button" data-filter="{{ value }}" aria-pressed="false">{{ label }}</button>
+      {% endfor %}
+    </div>
+    <div class="rows">
+    {% for item in posts %}
+      <a href="{% url 'detail' item.pk %}" class="row" data-category="{{ item.category }}">
+        <time datetime="{{ item.date_added|date:'c' }}">{{ item.date_added|date:"Y.m.d" }}</time>
+        <span class="article-title">{{ item.title }}</span>
+        <span class="byline"><span class="category">{{ item.get_category_display }}</span><span class="author">{{ item.owner.first_name|default:item.owner.username }}</span></span>
+        <svg class="icon diagonal"><use href="#arrow"/></svg>
+      </a>
+    {% empty %}
+      <p class="notice">还没有文章。<a href="{% url 'new_post' %}">登录后开始写作</a></p>
+    {% endfor %}
+    </div>
+    <p class="notice" id="no-results" role="status" hidden>没有匹配的文章。<button type="button">清除筛选</button></p>
+    <footer><span>© {% now "Y" %} Flow</span><a href="#top">回到顶部 <svg class="icon up"><use href="#arrow"/></svg></a></footer>
+  </section>
+</div>
+{% endblock %}

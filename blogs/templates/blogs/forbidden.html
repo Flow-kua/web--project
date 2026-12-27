@@ -1,0 +1,10 @@
+{% extends "blogs/base.html" %}
+{% block title %}没有编辑权限 · 浮光手记{% endblock %}
+{% block content %}
+<section class="page panel">
+  <span class="eyebrow">403</span>
+  <h1>没有编辑权限</h1>
+  <p>只有作者可以修改这篇文章。</p>
+  <a class="primary" href="{% url 'detail' post.pk %}">返回文章</a>
+</section>
+{% endblock %}

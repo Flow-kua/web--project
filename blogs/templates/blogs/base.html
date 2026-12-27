@@ -1,0 +1,62 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#040912">
+  <title>{% block title %}浮光手记 · Flow{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{% static 'blogs/style.css' %}">
+  <script defer src="{% static 'blogs/blog.js' %}"></script>
+</head>
+<body id="top">
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="loupe" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.6"/><path d="m16.2 16.2 5 5"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0c1.6 9 3 10.4 12 12-9 1.6-10.4 3-12 12C10.4 15 9 13.6 0 12 9 10.4 10.4 9 12 0Z"/></symbol>
+  </svg>
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a href="{% url 'home' %}#top" class="brand" aria-label="Flow 首页">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="12.6" stroke="currentColor" stroke-width="1.65" fill="none"/>
+          <path d="M8 20C-8 34 9 30 21 23S47 4 30 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+          <path fill="currentColor" d="M30 1q.6 5 5.5 5.5Q30.6 7 30 12q-.6-5-5.5-5.5Q29.4 6 30 1"/>
+        </svg>Flow
+      </a>
+      <nav id="navigation" aria-label="主导航">
+        <a href="{% url 'home' %}#top" data-link="top">首页</a>
+        <a href="{% url 'home' %}#archive" data-link="archive">归档</a>
+        <a href="{% url 'random' %}{% if post %}?skip={{ post.pk }}{% endif %}" title="随机读一篇文章" class="random">虫洞</a>
+        <button type="button" data-about>关于</button>
+      </nav>
+      <div class="actions">
+        <a class="icon-button" href="{% url 'home' %}#search" aria-label="搜索文章" title="搜索文章  /"><svg class="icon"><use href="#loupe"/></svg></a>
+        {% if not preview %}
+          {% if user.is_authenticated %}
+            <a class="login" href="{% url 'new_post' %}">写文章</a>
+            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button title="{{ user.username }} · 退出登录">退出</button></form>
+          {% else %}
+            {% if registration_open %}<a class="register-link" href="{% url 'register' %}">注册</a>{% endif %}
+            <a class="login" href="{% url 'login' %}">登录</a>
+          {% endif %}
+        {% endif %}
+        <button class="menu icon-button" aria-label="展开导航" aria-expanded="false" aria-controls="navigation">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="progress"></div>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <dialog id="about" aria-labelledby="about-title">
+    <button type="button" class="close icon-button" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+    <div class="eyebrow"><svg class="icon"><use href="#star"/></svg> ABOUT</div>
+    <h2 id="about-title">你好，我是 Flow。</h2>
+    <p>一个计算机爱好者，也喜欢旅行。</p>
+    <p>平日里喜欢写写代码，探索一些新鲜的技术，有空便去陌生的城市走走，看看山川、街巷与不同地方的生活。</p>
+    <p>这里是我的浮光手记，记录学习中的收获与困惑，旅途中的所见所闻，还有那些偶尔想用文字留住的瞬间。</p>
+  </dialog>
+</body>
+</html>

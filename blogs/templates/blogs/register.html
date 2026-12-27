@@ -1,0 +1,21 @@
+{% extends "blogs/base.html" %}
+{% block title %}注册 · 浮光手记{% endblock %}
+{% block content %}
+<section class="page panel auth register">
+  <div class="eyebrow"><svg class="icon"><use href="#star"/></svg> FLOW’S JOURNAL</div>
+  {% if registration_closed %}
+  <h1>暂未开放注册</h1>
+  <p>请联系博客管理员创建账号。</p>
+  <div class="form-actions"><a class="primary" href="{% url 'login' %}">返回登录</a></div>
+  {% else %}
+  <h1>注册</h1>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <div class="form-actions">
+      <button class="primary" type="submit">创建账号<svg class="icon"><use href="#arrow"/></svg></button>
+      <a href="{% url 'login' %}">已有账号？登录</a>
+    </div>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}
